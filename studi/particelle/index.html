@@ -409,10 +409,26 @@ async function run(){
       r.stato=r.matches.length===0?'non':r.matches.length===1?'trovata':'piu';
     }
     renderTable();
+    status('Scarico i contorni delle particelle di '+nome+'...');
+    const arch=await contorniDalArchivio(codice,abortCtl.signal);
+    if(arch){
+      // Le particelle nate da frazionamenti recenti mancano nell'archivio dei punti (più vecchio):
+      // si cercano per riferimento catastale nell'archivio dei contorni, che è più aggiornato.
+      const mancanti=rowsState.filter(r=>!r.matches.length);
+      if(mancanti.length)for(const [ref,g] of arch){
+        const t=/^.{5}(\d{4})[^.]*\.(.+)$/.exec(ref);if(!t)continue;
+        for(const r of mancanti){
+          if(t[1]!==r.foglio.padStart(4,'0')||plainNum(t[2])!==r.particella)continue;
+          const a=(g.type==='Polygon'?g.coordinates:g.coordinates[0])[0];let x=0,y=0;
+          for(let i=0;i<a.length-1;i++){x+=a[i][0];y+=a[i][1]}
+          r.matches.push({foglio:t[1],particella:t[2],ref,lng:x/(a.length-1),lat:y/(a.length-1)});
+        }
+      }
+      for(const r of mancanti)if(r.matches.length)r.stato=r.matches.length===1?'trovata':'piu';
+      for(const r of rowsState)for(const m of r.matches)if(arch.has(m.ref))contorni.set(m.ref,arch.get(m.ref));
+      renderTable();
+    }
     let n=0;const daCercare=rowsState.filter(r=>r.matches.length);
-    if(daCercare.length){status('Scarico i contorni delle particelle di '+nome+'...');
-      const arch=await contorniDalArchivio(codice,abortCtl.signal);
-      if(arch)for(const r of daCercare)for(const m of r.matches)if(arch.has(m.ref))contorni.set(m.ref,arch.get(m.ref));}
     for(const r of daCercare){
       if(!running)break;
       status('Contorni: '+(++n)+' di '+daCercare.length);
