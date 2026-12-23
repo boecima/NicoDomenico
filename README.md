@@ -14,6 +14,7 @@ Ogni pagina ha il suo stile dentro il file: si può aprire anche da sola, ma le 
 - `assets/render_*.jpg` — render dei progetti
 - `.nojekyll` — dice a GitHub Pages di pubblicare i file così come sono
 - `studi/panarano/index.html` — modello 3D della sezione fiume–SS374–casa a Panarano (foto aerea, catasto, progetto DXF, rilievo; coordinate di A e B nascoste). Collegato dalla pagina di Pipicelli.
+- `studi/pietrastornina/index.html` — terreno 3D di Pietrastornina con due piani di taglio, catasto, rischi e vincoli da carte pubbliche. Collegato dalla pagina di Pipicelli.
 - `v2/index.html` — home versione 2: uguale alla home, con in più il riquadro «Pratica F.D.F.». La home `index.html` resta quella di prima.
 - `fdf.html` — porta alla pagina di accesso `fdf/` (l'intro animata è stata tolta).
 - `fdf-intro.html` — l'intro animata (droni che formano FDF e fuoco d'artificio), tenuta a parte solo per vederla; il pulsante finale porta alla pagina con la password. Non è collegata dalla home.
